@@ -504,3 +504,34 @@ h2 {
 }
 .clip-player summary:hover { color: var(--accent); }
 .clip-player[open] video { animation: fade var(--motion-duration) var(--motion-ease) both; }
+
+/* Viewfinder and notebook refinement: a contact-sheet layout, with capture
+   controls grouped by task and a quiet, ruled notebook beside the heading. */
+.camera-state, .clip-count, .playback-time, .hud { font-variant-numeric: tabular-nums; }
+.stage-empty { grid-template-rows: auto minmax(0, 1fr) auto; }
+.reference { min-block-size: 0; }
+.contour { max-block-size: 100%; }
+.stage-empty .viewfinder-corners { animation: frame-settle var(--motion-reveal) var(--motion-ease) both; }
+@keyframes frame-settle {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+.controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+.control-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.control-group .button { min-inline-size: 0; white-space: normal; }
+.control-group #switchBtn { grid-column: 1 / -1; }
+.capture-controls { padding-block-start: var(--space-8); border-block-start: 1px solid var(--rule); }
+.record-button.recording { border-color: var(--danger); }
+.clip-empty { background-position: 0 var(--space-8); min-block-size: 192px; }
+.clip-empty .empty-icon { border: 0; background: var(--surface); }
+.clip-player summary::marker { color: var(--accent); }
+.note-editor input, .note-editor textarea { font-size: max(16px, 1rem); }
+@media (min-width: 640px) {
+  .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+  .capture-controls { padding-block-start: 0; padding-inline-start: var(--space-16); border-block-start: 0; border-inline-start: 1px solid var(--rule); }
+}
+@media (min-width: 960px) {
+  .intro { position: sticky; inset-block-start: var(--space-24); }
+  .notebook-heading { padding-inline-end: var(--space-16); }
+  .clip-empty { min-block-size: 224px; }
+}
